@@ -10,6 +10,7 @@ import db
 
 HOST = 'localhost'
 PORT = 9999
+BUFFER_SIZE = 4096
 
 
 class AuthClient:
@@ -36,7 +37,7 @@ class AuthClient:
             client_socket.connect((self.host, self.port))
             client_socket.send(json.dumps(request).encode('utf-8'))
             
-            response_data = client_socket.recv(4096).decode('utf-8')
+            response_data = client_socket.recv(BUFFER_SIZE).decode('utf-8')
             client_socket.close()
             
             return json.loads(response_data)

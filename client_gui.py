@@ -12,6 +12,9 @@ from client import AuthClient
 import db
 
 
+HASH_DISPLAY_LENGTH = 20
+
+
 class ClientGUI:
     """GUI for authentication client."""
     
@@ -140,10 +143,10 @@ class ClientGUI:
         self.data_tree.insert('', tk.END, values=(
             data.get('login', ''),
             data.get('password', ''),
-            data.get('pass_hash', '')[:20] + '...' if data.get('pass_hash') else '',
-            data.get('ch_hash', '')[:20] + '...' if data.get('ch_hash') else '',
+            data.get('pass_hash', '')[:HASH_DISPLAY_LENGTH] + '...' if data.get('pass_hash') else '',
+            data.get('ch_hash', '')[:HASH_DISPLAY_LENGTH] + '...' if data.get('ch_hash') else '',
             expires_str,
-            data.get('super_hash', '')[:20] + '...' if data.get('super_hash') else '',
+            data.get('super_hash', '')[:HASH_DISPLAY_LENGTH] + '...' if data.get('super_hash') else '',
             data.get('result', '')
         ))
         

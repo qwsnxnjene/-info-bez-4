@@ -91,7 +91,10 @@ def get_user(login):
     return None
 
 
-def create_challenge(login):
+MAX_CHALLENGE_RETRIES = 3
+
+
+def create_challenge(login, _retry_count=0):
     """
     Create a new authentication challenge for user.
     Returns (ch_hash, expires) or (None, error_message).
@@ -121,9 +124,11 @@ def create_challenge(login):
         conn.commit()
         return ch_hash, expires
     except sqlite3.IntegrityError:
-        # Very unlikely collision, try again
         conn.close()
-        return create_challenge(login)
+        # Very unlikely collision, retry with limit
+        if _retry_count < MAX_CHALLENGE_RETRIES:
+            return create_challenge(login, _retry_count + 1)
+        return None, "Failed to generate unique challenge"
     finally:
         conn.close()
 

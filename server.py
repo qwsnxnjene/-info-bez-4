@@ -11,6 +11,8 @@ import db
 
 HOST = 'localhost'
 PORT = 9999
+BUFFER_SIZE = 4096
+ACCEPT_TIMEOUT = 1.0
 
 
 class AuthServer:
@@ -44,7 +46,7 @@ class AuthServer:
         
         while self.running:
             try:
-                self.server_socket.settimeout(1.0)
+                self.server_socket.settimeout(ACCEPT_TIMEOUT)
                 try:
                     client_socket, address = self.server_socket.accept()
                     thread = threading.Thread(
@@ -70,7 +72,7 @@ class AuthServer:
     def handle_client(self, client_socket, address):
         """Handle client connection."""
         try:
-            data = client_socket.recv(4096).decode('utf-8')
+            data = client_socket.recv(BUFFER_SIZE).decode('utf-8')
             if not data:
                 return
             
